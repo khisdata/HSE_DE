@@ -1,4 +1,4 @@
-$ curl -u admin:**** http://localhost:8081/artifactory/api/repositories
+rodion@workstation:~/artifactory-lab-students$ curl -u admin:**** http://localhost:8081/artifactory/api/repositories
 [ {
   "key" : "example-repo-local",
   "description" : "Example artifactory repository",
@@ -12,7 +12,9 @@ $ curl -u admin:**** http://localhost:8081/artifactory/api/repositories
   "url" : "http://localhost:8081/artifactory/myapp-local",
   "packageType" : "Generic"
 } ]
-$ curl -u admin:**** -X PUT -H "Content-Type: application/json" -d '{"rclass": "local", "packageType": "generic"}' http://localhost:8081/artifactory/api/repositories/test-api-local
+---
+
+rodion@workstation:~/artifactory-lab-students$ curl -u admin:**** -X PUT -H "Content-Type: application/json" -d '{"rclass":"local","packageType":"generic"}' http://localhost:8081/artifactory/api/repositories/test-api-local
 {
   "errors" : [ {
     "status" : 400,
