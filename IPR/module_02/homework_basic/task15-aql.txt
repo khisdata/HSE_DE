@@ -1,0 +1,22 @@
+rodion@workstation:~/artifactory-lab-students/task15-aql$ curl -s -u admin:**** -X POST -H "Content-Type: text/plain" -d 'items.find({"repo": "myapp-local", "path": {"$match": "myapp/1.0.0*"}})' http://localhost:8081/artifactory/api/search/aql
+
+{
+"results" : [ {
+  "repo" : "myapp-local",
+  "path" : "myapp/1.0.0",
+  "name" : "myapp-1.0.0.tar.gz",
+  "type" : "file",
+  "size" : 212,
+  "created" : "2026-12-21T15:14:16.478Z",
+  "created_by" : "admin",
+  "modified" : "2026-12-21T15:15:28.162Z",
+  "modified_by" : "admin",
+  "updated" : "2026-12-21T15:15:28.182Z"
+} ],
+"range" : {
+  "start_pos" : 0,
+  "end_pos" : 1,
+  "total" : 1
+}
+}
+

@@ -1,0 +1,6 @@
+rodion@workstation:~/artifactory-lab-students/task09-download$ shasum -a 256 myapp-1.0.0.tar.gz
+79b4b53dabc176f5c2e8b0082e2becf6a7efe213852205e8f91a0720954c3c00  myapp-1.0.0.tar.gz
+
+rodion@workstation:~/artifactory-lab-students/task09-download$ curl -s -u admin:**** http://localhost:8081/artifactory/api/storage/myapp-local/myapp/1.0.0/myapp-1.0.0.tar.gz | grep sha256
+    "sha256" : "79b4b53dabc176f5c2e8b0082e2becf6a7efe213852205e8f91a0720954c3c00"
+    "sha256" : "79b4b53dabc176f5c2e8b0082e2becf6a7efe213852205e8f91a0720954c3c00"

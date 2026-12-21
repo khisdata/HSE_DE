@@ -1,0 +1,33 @@
+rodion@workstation:~/artifactory-lab-students/task14-checksum$ shasum -a 256 myapp-1.0.1.tar.gz
+cd5d0fe04bfbf9d79f3e4e4a1c372d07923ad590ffd90a5f5885807628d55b8e  myapp-1.0.1.tar.gz
+
+rodion@workstation:~/artifactory-lab-students/task14-checksum$ ./checked-upload.sh
+{
+  "repo" : "myapp-local",
+  "path" : "/myapp/1.0.1-checked/myapp-1.0.1.tar.gz",
+  "created" : "2026-12-21T16:35:47.348Z",
+  "createdBy" : "admin",
+  "downloadUri" : "http://localhost:8081/artifactory/myapp-local/myapp/1.0.1-checked/myapp-1.0.1.tar.gz",
+  "mimeType" : "application/x-gzip",
+  "size" : "228",
+  "checksums" : {
+    "sha1" : "84722ba67617761fba28a0d047d25b425c5ff1c4",
+    "md5" : "94ad2b2ef5598639d03439fafa799b45",
+    "sha256" : "cd5d0fe04bfbf9d79f3e4e4a1c372d07923ad590ffd90a5f5885807628d55b8e"
+  },
+  "originalChecksums" : {
+    "sha256" : "cd5d0fe04bfbf9d79f3e4e4a1c372d07923ad590ffd90a5f5885807628d55b8e"
+  },
+  "uri" : "http://localhost:8081/artifactory/myapp-local/myapp/1.0.1-checked/myapp-1.0.1.tar.gz"
+}
+HTTP-код: 201
+
+rodion@workstation:~/artifactory-lab-students/task14-checksum$ ./checked-upload.sh
+{
+  "errors" : [ {
+    "status" : 409,
+    "message" : "Checksum policy 'LocalRepoChecksumPolicy: CLIENT' rejected the artifact 'myapp-local:myapp/1.0.1-checked/myapp-1.0.1.tar.gz'. Checksums info: ChecksumsInfo{checksums={SHA-1=ChecksumInfo{type=SHA-1, original='null', actual='84722ba67617761fba28a0d047d25b425c5ff1c4'}, MD5=ChecksumInfo{type=MD5, original='null', actual='94ad2b2ef5598639d03439fafa799b45'}, SHA-256=ChecksumInfo{type=SHA-256, original='0000', actual='cd5d0fe04bfbf9d79f3e4e4a1c372d07923ad590ffd90a5f5885807628d55b8e'}}}"
+  } ]
+}
+HTTP-код: 409
+

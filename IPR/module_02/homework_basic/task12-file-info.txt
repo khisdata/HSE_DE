@@ -1,0 +1,22 @@
+rodion@workstation:~/artifactory-lab-students/task12-file-info$ curl -s -u admin:**** http://localhost:8081/artifactory/api/storage/myapp-local/myapp/1.0.0/myapp-1.0.0.tar.gz
+{
+  "repo" : "myapp-local",
+  "path" : "/myapp/1.0.0/myapp-1.0.0.tar.gz",
+  "created" : "2026-12-21T15:14:16.478Z",
+  "createdBy" : "admin",
+  "lastModified" : "2026-12-21T15:15:28.162Z",
+  "modifiedBy" : "admin",
+  "lastUpdated" : "2026-12-21T15:15:28.182Z",
+  "downloadUri" : "http://localhost:8081/artifactory/myapp-local/myapp/1.0.0/myapp-1.0.0.tar.gz",
+  "mimeType" : "application/x-gzip",
+  "size" : "212",
+  "checksums" : {
+    "sha1" : "3c497168e735c6fe47562a561561c198043f0676",
+    "md5" : "d70631f2d6fdd5e29c0a2be0d12c6a8c",
+    "sha256" : "79b4b53dabc176f5c2e8b0082e2becf6a7efe213852205e8f91a0720954c3c00"
+  },
+  "originalChecksums" : {
+    "sha256" : "79b4b53dabc176f5c2e8b0082e2becf6a7efe213852205e8f91a0720954c3c00"
+  },
+  "uri" : "http://localhost:8081/artifactory/api/storage/myapp-local/myapp/1.0.0/myapp-1.0.0.tar.gz"
+}

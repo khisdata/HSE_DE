@@ -1,0 +1,3 @@
+rodion@workstation:~/artifactory-lab-students/task13-pipe$ ./info.sh
+79b4b53dabc176f5c2e8b0082e2becf6a7efe213852205e8f91a0720954c3c00
+

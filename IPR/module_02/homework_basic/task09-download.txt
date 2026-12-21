@@ -1,0 +1,9 @@
+rodion@workstation:~/artifactory-lab-students/task09-download$ curl -u admin:nodN5rept -O http://localhost:8081/artifactory/myapp-local/myapp/1.0.0/myapp-1.0.0.tar.gz
+
+rodion@workstation:~/artifactory-lab-students/task09-download$ ls -la myapp-1.0.0.tar.gz
+-rw-rw-r-- 1 rodion rodion 212 Dec 22 02:26 myapp-1.0.0.tar.gz
+
+rodion@workstation:~/artifactory-lab-students/task09-download$ tar -tzf myapp-1.0.0.tar.gz
+./
+./VERSION
+./main.py
