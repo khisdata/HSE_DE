@@ -1,0 +1,21 @@
+$ curl -u admin:**** http://localhost:8081/artifactory/api/repositories
+[ {
+  "key" : "example-repo-local",
+  "description" : "Example artifactory repository",
+  "type" : "LOCAL",
+  "url" : "http://localhost:8081/artifactory/example-repo-local",
+  "packageType" : "Generic"
+}, {
+  "key" : "myapp-local",
+  "description" : "",
+  "type" : "LOCAL",
+  "url" : "http://localhost:8081/artifactory/myapp-local",
+  "packageType" : "Generic"
+} ]
+$ curl -u admin:**** -X PUT -H "Content-Type: application/json" -d '{"rclass": "local", "packageType": "generic"}' http://localhost:8081/artifactory/api/repositories/test-api-local
+{
+  "errors" : [ {
+    "status" : 400,
+    "message" : "This REST API is available only in Artifactory Pro (see: jfrog.com/artifactory/features). If you are already running Artifactory Pro please make sure your server is activated with a valid license key.\n"
+  } ]
+}

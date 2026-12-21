@@ -1,0 +1,4 @@
+rodion@workstation:~/artifactory-lab-students/task06-build-app$ tar -tzf myapp-1.0.0.tar.gz
+./
+./VERSION
+./main.py
