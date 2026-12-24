@@ -1,0 +1,14 @@
+rodion@workstation:~/artifactory-lab-students/pro03-deploy$ ./deploy.sh
+Последняя версия: 1.1.0
+Развёрнута версия: 1.1.0
+
+rodion@workstation:~/artifactory-lab-students/pro02-publish$ ./publish.sh 1.2.0
+Опубликовано 1.2.0: HTTP 201
+SHA-256 upload=e55ad5542fbcd46b5b20f18f6fb7b33fbfae141b35b5773ca8d98a770cac3148 download=e55ad5542fbcd46b5b20f18f6fb7b33fbfae141b35b5773ca8d98a770cac3148
+
+EXIT_CODE=0
+
+rodion@workstation:~/artifactory-lab-students/pro03-deploy$ ./deploy.sh
+Последняя версия: 1.2.0
+Развёрнута версия: 1.2.0
+

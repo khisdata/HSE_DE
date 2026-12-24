@@ -1,0 +1,10 @@
+rodion@workstation:~/artifactory-lab-students/pro07-virtual$ curl -s -u admin:**** -o /dev/null -w "%{http_code}\n" http://localhost:8081/artifactory/myapp-all/junit/junit/4.13.2/junit-4.13.2.jar
+200
+
+Тип репозитория myapp-local — Generic, поэтому в Maven virtual myapp-all добавлен только maven-central (типы внутри virtual должны совпадать).
+
+Что будет, если один и тот же путь лежит и в local, и в remote:
+Artifactory ищет по репозиториям в порядке, заданном в virtual. Если первым указан local, вернётся локальный артефакт; если первым remote — может вернуться кэшированная версия из внешнего источника.
+
+Почему порядок важен для безопасности (dependency confusion):
+внутренние (local) репозитории должны иметь приоритет над внешними (remote), чтобы публичный пакет с тем же именем/версией не мог подменить внутренний артефакт при сборке.

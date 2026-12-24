@@ -1,0 +1,5 @@
+rodion@workstation:~/artifactory-lab-students/pro02-publish$ ./publish.sh 1.1.0
+Опубликовано 1.1.0: HTTP 201
+SHA-256 upload=b033fc5c9b0feace43b474c4e87aec0f82911086c965b4d43172b351bc71a477 download=b033fc5c9b0feace43b474c4e87aec0f82911086c965b4d43172b351bc71a477
+
+EXIT_CODE=0

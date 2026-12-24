@@ -1,0 +1,17 @@
+rodion@workstation:~/artifactory-lab-students/pro06-remote$ time curl -s -u admin:**** -o /dev/null http://localhost:8081/artifactory/maven-central/junit/junit/4.13.2/junit-4.13.2.jar
+
+real	0m0.014s
+user	0m0.003s
+sys	0m0.000s
+
+rodion@workstation:~/artifactory-lab-students/pro06-remote$ time curl -s -u admin:**** -o /dev/null http://localhost:8081/artifactory/maven-central/junit/junit/4.13.2/junit-4.13.2.jar
+
+real	0m0.006s
+user	0m0.002s
+sys	0m0.001s
+
+Скриншот кэша: cache-screenshot.png
+
+Чем remote-репозиторий отличается от local:
+Local-репозиторий хранит только то, что загрузили в него сами (наши артефакты).
+Remote-репозиторий — это прокси и кэш к внешнему источнику (Maven Central): при первом запросе Artifactory скачивает артефакт наружу и сохраняет в кэш, а повторные запросы отдаёт локально, без выхода в интернет.

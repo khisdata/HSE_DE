@@ -1,0 +1,58 @@
+rodion@workstation:~/artifactory-lab-students/task06-build-app$ curl -s -u admin:**** -T myapp-1.2.0.tar.gz http://localhost:8081/artifactory/myapp-dev-local/myapp/1.2.0/myapp-1.2.0.tar.gz
+{
+  "repo" : "myapp-dev-local",
+  "path" : "/myapp/1.2.0/myapp-1.2.0.tar.gz",
+  "created" : "2026-12-24T15:31:14.958Z",
+  "createdBy" : "admin",
+  "downloadUri" : "http://localhost:8081/artifactory/myapp-dev-local/myapp/1.2.0/myapp-1.2.0.tar.gz",
+  "mimeType" : "application/x-gzip",
+  "size" : "219",
+  "checksums" : {
+    "sha1" : "072f38b054078447c66304d0a488e704c03f9aff",
+    "md5" : "75d3e87f5a5e9694d743e56489b99469",
+    "sha256" : "f268b56d62ec06c28dfe5a63a6aeaef0f3839144c432026cbcb18b8b9da9674e"
+  },
+  "originalChecksums" : {
+    "sha256" : "f268b56d62ec06c28dfe5a63a6aeaef0f3839144c432026cbcb18b8b9da9674e"
+  },
+  "uri" : "http://localhost:8081/artifactory/myapp-dev-local/myapp/1.2.0/myapp-1.2.0.tar.gz"
+}
+HTTP-код: 201
+
+rodion@workstation:~/artifactory-lab-students/task06-build-app$ curl -s -u admin:**** -o promo.tar.gz http://localhost:8081/artifactory/myapp-dev-local/myapp/1.2.0/myapp-1.2.0.tar.gz
+
+rodion@workstation:~/artifactory-lab-students/task06-build-app$ curl -s -u admin:**** -T promo.tar.gz http://localhost:8081/artifactory/myapp-prod-local/myapp/1.2.0/myapp-1.2.0.tar.gz
+{
+  "repo" : "myapp-prod-local",
+  "path" : "/myapp/1.2.0/myapp-1.2.0.tar.gz",
+  "created" : "2026-12-24T15:31:23.553Z",
+  "createdBy" : "admin",
+  "downloadUri" : "http://localhost:8081/artifactory/myapp-prod-local/myapp/1.2.0/myapp-1.2.0.tar.gz",
+  "mimeType" : "application/x-gzip",
+  "size" : "219",
+  "checksums" : {
+    "sha1" : "072f38b054078447c66304d0a488e704c03f9aff",
+    "md5" : "75d3e87f5a5e9694d743e56489b99469",
+    "sha256" : "f268b56d62ec06c28dfe5a63a6aeaef0f3839144c432026cbcb18b8b9da9674e"
+  },
+  "originalChecksums" : {
+    "sha256" : "f268b56d62ec06c28dfe5a63a6aeaef0f3839144c432026cbcb18b8b9da9674e"
+  },
+  "uri" : "http://localhost:8081/artifactory/myapp-prod-local/myapp/1.2.0/myapp-1.2.0.tar.gz"
+}
+HTTP-код: 201
+
+rodion@workstation:~/artifactory-lab-students/task06-build-app$ shasum -a 256 promo.tar.gz
+f268b56d62ec06c28dfe5a63a6aeaef0f3839144c432026cbcb18b8b9da9674e  promo.tar.gz
+
+dev sha256:
+    "sha256" : "f268b56d62ec06c28dfe5a63a6aeaef0f3839144c432026cbcb18b8b9da9674e"
+
+prod sha256:
+    "sha256" : "f268b56d62ec06c28dfe5a63a6aeaef0f3839144c432026cbcb18b8b9da9674e"
+
+Что плохого в схеме «для прода пересоберём заново»:
+1. Пересборка не гарантирует тот же бинарник: могут измениться исходники (другой коммит/ветка), версии зависимостей, окружение сборки, настройки компилятора, время/метаданные в архиве. sha256 уже не совпадёт.
+2. Проверенное в dev/test поведение может отличаться от того, что реально уйдёт в прод — тесты проверяли одни биты, а в прод попадут другие.
+3. Теряется воспроизводимость и аудит: нельзя доказать, что в проде именно тот артефакт, который прошёл проверку.
+Правильный подход: промоутить уже собранные биты (скачать из dev и загрузить в prod без пересборки) и сверять sha256.
